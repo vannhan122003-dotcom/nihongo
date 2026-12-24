@@ -76,7 +76,7 @@ document.addEventListener('click',e=>{const k=e.target.closest('.k');if(k)k.clas
 
 document.documentElement.lang=en?'en':'vi';if(en)document.title='にほんご · '+T(D.titleVi);
 document.querySelectorAll('h3,p.vi,#all,#tr,#slow,#voice option').forEach(e=>e.textContent=T(e.textContent));
-$('#lang').textContent=en?'Tiếng Việt':'English';$('#lang').onclick=()=>{localStorage.nihongoLang=en?'vi':'en';location.reload()};
+$('#lang').textContent=en?'VI':'EN';$('#lang').onclick=()=>{localStorage.nihongoLang=en?'vi':'en';location.reload()};
 $('#title').innerHTML=ruby(D.title)+'<small>'+T(D.titleVi)+'</small>';
 const tabs=[['read','Bài đọc'],['words','Từ vựng'],['review','Ôn từ'],['grammar','Ngữ pháp'],['speak','Luyện nói']];
 tabs.forEach(([id,n],i)=>{const b=document.createElement('button');b.textContent=T(n);b.onclick=()=>{run++;player.pause();
