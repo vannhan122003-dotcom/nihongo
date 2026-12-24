@@ -23,7 +23,7 @@ img.photo{width:100%;object-fit:cover;border-radius:10px;display:block}
 .k rt{display:none;font-size:11px;color:var(--ac)}
 .k.show rt,body.furi .k rt{display:ruby-text}
 .row{display:flex;gap:8px;align-items:flex-start;padding:2px 0;border-bottom:1px solid var(--line)}
-.row .t{flex:1}.row.playing{background:var(--soft)}
+.row .t{flex:1}#shadow .row{flex-wrap:wrap}#shadow audio{width:220px}.row.playing{background:var(--soft)}
 .vi{color:var(--mute);font-size:14px}
 body:not(.tr) .passage .vi{display:none}
 .ico{font-size:28px;line-height:1.2}
@@ -118,10 +118,10 @@ function recBtn(){const w=el('','bar'),b=document.createElement('button'),au=doc
  b.onclick=async()=>{if(rec){rec.stop();return}run++;player.pause();
   try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),parts=[];rec=new MediaRecorder(st);
   rec.ondataavailable=e=>parts.push(e.data);
-  rec.onstop=()=>{au.src=URL.createObjectURL(new Blob(parts,{type:rec.mimeType}));au.classList.remove('hide');st.getTracks().forEach(t=>t.stop());rec=null;b.textContent='🎙 Thu lại';b.classList.remove('on')};
+  rec.onstop=()=>{au.src=URL.createObjectURL(new Blob(parts,{type:rec.mimeType}));au.classList.remove('hide');st.getTracks().forEach(t=>t.stop());rec=null;b.textContent=b.onclickLabel?'🎙':'🎙 Thu lại';b.classList.remove('on')};
   rec.start();b.textContent='■ Dừng';b.classList.add('on')}catch(e){alert('Trình duyệt chưa được phép dùng micro.')}};
  w.append(b,au);return w}
-D.passage.forEach(([j])=>{$('#shadow').append(line(j),recBtn())});
+D.passage.forEach(([j])=>{const r=line(j),w=recBtn();w.style.marginTop='6px';w.querySelector('button').textContent='🎙';w.querySelector('button').onclickLabel=1;r.append(w);$('#shadow').append(r)});
 function reveal(front,jp,into){const c=el(front,'card'),a=el('','hide');a.append(line(jp));const b=document.createElement('button');b.textContent='Đáp án';b.style.order=0;b.onclick=()=>{a.classList.remove('hide');b.remove();play(jp)};
  const rb=recBtn();rb.prepend(b);c.append(rb,a);c.style.marginBottom='8px';$(into).append(c)}
 D.speak.forEach(([v,j])=>reveal('<b>'+v+'</b>',j,'#say'));
