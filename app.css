@@ -1,0 +1,51 @@
+:root{--bg:#f5efdc;--card:#fbf7ea;--ink:#1f2937;--mute:#5f6673;--line:#ddd3bd;--ac:#1d4f91;--fs:17px;--font:-apple-system}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 var(--font),BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Hiragino Sans","Noto Sans JP",sans-serif;height:100vh;display:flex;flex-direction:column}
+button,select,input,textarea{font:inherit;color:var(--ink)}
+button,select{font-size:14px;border:1.5px solid var(--line);background:var(--card);border-radius:9px;padding:6px 11px;cursor:pointer}
+button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+input[type=text],textarea{border:2px solid var(--line);border-radius:9px;padding:6px 10px;background:#fff}
+header{border-bottom:1px solid var(--line);padding:6px 10px;background:var(--bg);z-index:9}
+.top,nav,.bar,.row2{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:17px;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ac)}
+a.back{text-decoration:none;font-size:22px;color:var(--ac);padding:0 6px}
+nav{flex-wrap:nowrap;overflow-x:auto;margin-top:6px}nav button{flex:none}
+#tools{margin-top:6px}[hidden]{display:none!important}
+#spk{font-size:17px;padding:3px 10px}#spk.on{background:#ffd43b;border-color:#e8a200}
+.sw{width:24px;height:24px;border-radius:50%;padding:0}.sw.on,.th.on{outline:3px solid var(--ac)}.th{width:24px;height:24px;padding:0}
+main{flex:1;min-height:0;display:flex}
+section{display:none;flex:1;min-width:0}section.on{display:flex}
+.pane{flex:1;overflow:auto;padding:14px 24px;min-width:0}
+.pane+.pane{border-left:6px solid var(--line)}
+.inner{max-width:1000px;margin:0 auto}
+h2{font-size:1.2em;color:var(--ac);margin:4px 0 10px;line-height:1.5}h3{font-size:1.05em;color:var(--ac);margin:14px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 10px}
+img.photo{width:100%;max-height:240px;object-fit:cover;border-radius:12px;display:block;margin-bottom:8px}
+.ja{line-height:2.1}.big{font-size:1.35em;text-align:center}
+.k{cursor:pointer;border-bottom:1px dotted var(--ac)}.k rt{display:none;font-size:.55em;color:var(--ac)}.k.show rt,body.furi .k rt{display:ruby-text}
+#pas{font-size:1.1em;line-height:2.3}#pas span[data-i]{cursor:pointer}
+.v{background:linear-gradient(transparent 70%,#ffe58a 70%)}
+.now{background:#ffd43b;border-radius:3px}.lit{background:#fde047}
+.mean{display:inline-block;font-size:.8em;color:var(--mute);font-style:italic;margin:0 4px}
+.vi,.mute{color:var(--mute);font-size:.9em}
+.al{border-radius:4px}
+.opt{display:block;padding:3px 8px;border-radius:8px;cursor:pointer}
+.opts{display:flex;flex-wrap:wrap;gap:2px 14px}
+.ok{outline:3px solid #2e7d32;background:#eefaf0}.no{outline:3px solid #c62828;background:#fdeeee}
+.why{display:block;font-size:.85em;color:var(--mute)}
+.gap{width:9em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.wr{display:grid;grid-template-columns:200px 1fr 1.5fr;gap:4px 18px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line)}
+.wr .say{cursor:pointer}
+.hl-yellow{background:#fef08a}.hl-green{background:#bbf7d0}.hl-pink{background:#fbcfe8}.hl-blue{background:#bae6fd}
+.sline{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:4px 0}.sline>.t{flex:1;min-width:0}
+audio{height:34px;max-width:240px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.tile{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tile img{width:100%;height:130px;object-fit:cover;display:block}.tile div{padding:8px 12px}
+.miss{color:#c62828;font-weight:700}.good{color:#2e7d32;font-weight:700}
+@media(max-width:800px){
+ body{height:auto;display:block}header{position:sticky;top:0}
+ main,section.on{display:block}.pane{overflow:visible;padding:10px}.pane+.pane{border-left:0;border-top:6px solid var(--line)}
+ .long{display:none}.two,.wr{grid-template-columns:1fr}img.photo{max-height:150px}
+}
